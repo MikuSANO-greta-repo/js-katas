@@ -8,6 +8,15 @@ This function must be recursive: you can't use a loop.
 */
 
 // TODO add your code here
+function multiply(amount, n) {
+  if (amount === 0 || n === 0) return 0;
+  if (n < 0) {
+    return -amount + multiply(amount, n + 1);
+  }
+  if (n > 0) {
+    return amount + multiply(amount, n - 1);
+  }
+}
 
 // Begin of tests
 const assert = require("assert");
@@ -43,6 +52,12 @@ assert.strictEqual(multiply(-1, 1), -1);
 assert.strictEqual(multiply(-1, -1), 1);
 assert.strictEqual(multiply(2, 3), 6);
 assert.strictEqual(multiply(4, 2), 8);
+assert.strictEqual(multiply(4, -2), -8);
+assert.strictEqual(multiply(4, -100), -400);
+assert.strictEqual(multiply(-4, -2), 8);
+assert.strictEqual(multiply(-4, -100), 400);
+assert.strictEqual(multiply(-4, 2), -8);
+assert.strictEqual(multiply(-4, 100), -400);
 
 // End of tests
 

@@ -39,6 +39,18 @@ morseMap.set("..--..", "?");
 morseMap.set("-.-.--", "!");
 
 // TODO add your code here
+const decoding = (encripted) => {
+  const encriptedLetterArr = encripted.split(" ");
+  const data = encriptedLetterArr.map((word) => {
+    return morseMap.get(word);
+  });
+  return data.join("");
+};
+const decode = (encripted) => {
+  const encriptedArr = encripted.split("   ");
+  const result = encriptedArr.map((encripted) => decoding(encripted));
+  return result.join(" ");
+};
 
 // Begin of tests
 const assert = require("assert");

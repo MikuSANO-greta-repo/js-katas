@@ -17,6 +17,17 @@ You can't use Math.pow(), the goal is to recreate this function!
 */
 
 // TODO add your code here
+function pow(baseNum, exponentNum) {
+  if (typeof baseNum !== "number" || typeof exponentNum !== "number") {
+    return NaN;
+  }
+
+  let result = 1; 
+  for (let i = 0; i < exponentNum; i++) {
+    result = result * baseNum; 
+  }
+  return result;
+}
 
 // Begin of tests
 const assert = require("assert");

@@ -25,6 +25,43 @@ class Shape {
 }
 
 // TODO add your code here
+class Rectangle extends Shape {
+  constructor(height, width) {
+    super();
+    this.height = height;
+    this.width = width;
+  }
+  area() {
+    return this.height * this.width;
+  }
+}
+
+class Triangle extends Shape {
+  constructor(height, bottom) {
+    super();
+    this.height = height;
+    this.bottom = bottom;
+  }
+  area() {
+    return (this.height * this.bottom) / 2;
+  }
+}
+
+class Circle extends Shape {
+  constructor(radius) {
+    super();
+    this.radius = radius;
+  }
+  area() {
+    return this.radius * this.radius * 3.14;
+  }
+}
+
+class Square extends Rectangle {
+  constructor(edge) {
+    super(edge, edge);
+  }
+}
 
 // Begin of tests
 const assert = require("assert");

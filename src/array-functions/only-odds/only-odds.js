@@ -8,6 +8,9 @@ Don't mutate the parameter.
 */
 
 // TODO add your code here
+function odd(numArray) {
+  return numArray.filter((num) => num % 2 === 1);
+}
 
 // Begin of tests
 const assert = require("assert");

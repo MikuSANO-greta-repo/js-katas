@@ -1,0 +1,12 @@
+services:
+  db:
+    image: mysql:latest
+    container_name: js-kata-sql-queries
+    volumes:
+      - ./initdb.d:/docker-entrypoint-initdb.d
+      - data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=hogehoge
+
+volumes:
+  data:

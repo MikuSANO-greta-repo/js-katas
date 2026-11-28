@@ -10,6 +10,15 @@ Example:
 */
 
 // TODO add your code here
+function sum(numArray) {
+  if (numArray === null) return 0;
+  if (numArray.length === 0) return 0;
+  let total = 0;
+  numArray.forEach((num) => {
+    Math.abs(num % 2) !== 0 ? (total = total + num) : total;
+  });
+  return total;
+}
 
 // Begin of tests
 const assert = require("assert");

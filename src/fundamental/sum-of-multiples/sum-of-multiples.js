@@ -8,6 +8,24 @@ Note: If the number is a multiple of both 3 and 5, only count it once.
 */
 
 // TODO add your code here
+function sum(num) {
+  const matchNums = [];
+  for (let i = 1; i < num; i++) {
+    if (i % 3 === 0 && i % 5 === 0) {
+      matchNums.push(i);
+      continue;
+    }
+    if (i % 3 === 0) {
+      matchNums.push(i);
+      continue;
+    }
+    if (i % 5 === 0) {
+      matchNums.push(i);
+      continue;
+    }
+  }
+  return matchNums.reduce((accum, current) => accum + current, 0);
+}
 
 // Begin of tests
 const assert = require("assert");

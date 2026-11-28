@@ -11,6 +11,21 @@ Bonus : do not use a loop
 */
 
 // TODO add your code here
+function uniq(charArray) {
+  // initialize valiables
+  let temp = charArray[0];
+  const result = [];
+
+  for (let i = 0; i < charArray.length; i++) {
+    // insert the first element because valiable temp is already initialized
+    if (i === 0) result.push(charArray[0]);
+    if (temp !== charArray[i]) {
+      temp = charArray[i];
+      result.push(charArray[i]);
+    }
+  }
+  return result;
+}
 
 // Begin of tests
 const assert = require("assert");

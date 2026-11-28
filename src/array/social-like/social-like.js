@@ -8,6 +8,12 @@ Create a function `getLikes` which receives an array of names, and returns:
 */
 
 // TODO add your code here
+function getLikes(nameArray) { 
+    if (nameArray.length === 0) return "Be the first to like this"; 
+    if (nameArray.length === 1) return `${nameArray[0]} likes this`; 
+    if (nameArray.length === 2) return `${nameArray[0]} and ${nameArray[1]} like this`; 
+    if (nameArray.length > 2) return   `${nameArray[0]} and ${nameArray.length - 1} other people like this`; 
+}; 
 
 // Begin of tests
 const assert = require("assert");

@@ -16,6 +16,25 @@ You MUST use parseInt this time!
 */
 
 // TODO add your code here
+function convert(Str) {
+  if (
+    typeof Str !== "string" ||
+    Str.length !== 7 ||
+    Str.slice(0, 1) !== "#" ||
+    !/^[0-9a-fA-F]+$/.test(Str.slice(1))
+  )
+    throw new Error("Illegal argument");
+  const formattedStr = Str.slice(1);
+  let index = 0;
+  const result = [];
+  while (index < 6) {
+    const extractedStr = formattedStr.slice(index, index + 2);
+    const decimal = parseInt(extractedStr, 16);
+    result.push(decimal);
+    index += 2;
+  }
+  return result;
+}
 
 // Begin of tests
 const assert = require("assert");

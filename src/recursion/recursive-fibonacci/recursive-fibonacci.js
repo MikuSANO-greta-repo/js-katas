@@ -21,6 +21,11 @@ Add you own tests.
 */
 
 // TODO add your code here
+function fibo(n) {
+  if (n === 0) return 0;
+  if (n === 1) return 1;
+  return fibo(n - 1) + fibo(n - 2);
+}
 
 // Begin of tests
 const assert = require("assert");
@@ -39,6 +44,19 @@ assert.strictEqual(
   "fibo must be recursive"
 );
 // TODO add your tests:
+assert.strictEqual(fibo(0), 0);
+assert.strictEqual(fibo(1), 1);
+assert.strictEqual(fibo(2), 1);
+assert.strictEqual(fibo(3), 2);
+assert.strictEqual(fibo(4), 3);
+assert.strictEqual(fibo(5), 5);
+assert.strictEqual(fibo(6), 8);
+assert.strictEqual(fibo(7), 13);
+assert.strictEqual(fibo(8), 21);
+assert.strictEqual(fibo(9), 34);
+assert.strictEqual(fibo(10), 55);
+assert.strictEqual(fibo(11), 89);
+assert.strictEqual(fibo(12), 144);
 
 // End of tests
 
