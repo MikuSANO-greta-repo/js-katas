@@ -18,6 +18,23 @@ Add you own tests.
 */
 
 // TODO add your code here
+function formatCharCode(charCode, shift) {
+  console.log("?? ", charCode);
+  // the range of lower-case alphabette char-code is 97 to 122.
+  if (charCode + shift < 97) {
+    return charCode + (26 + shift); // round char-code ex. 97(a), shift -1 should be z
+  } else if (charCode + shift > 122) {
+    return charCode - (26 - shift); // ex. z(122), shift 1 syould be a
+  } else {
+    return charCode + shift;
+  }
+}
+function cipher(word, shift) {
+  const wordArray = word
+    .split("")
+    .map((char) => formatCharCode(char.charCodeAt(0), shift));
+  return String.fromCharCode(...wordArray);
+}
 
 // Begin of tests
 const assert = require("assert");
@@ -25,7 +42,10 @@ const assert = require("assert");
 assert.strictEqual(typeof cipher, "function");
 assert.strictEqual(cipher.length, 2);
 // TODO add your tests:
-
+assert.strictEqual(cipher("abcd", 1), "bcde");
+assert.strictEqual(cipher("abcd", -1), "zabc");
+assert.strictEqual(cipher("tacos", 3), "wdfrv");
+assert.strictEqual(cipher("zebra", 2), "bgdtc");
 // End of tests
 
 console.log("🎉");

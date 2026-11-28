@@ -25,6 +25,57 @@ The function should throw :
 */
 
 // TODO add your code here
+function scanLine(lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const scanedLine = new Set(lines[i]);
+    if (!scanedLine.has(" ") && scanedLine.size === 1)
+      return `${scanedLine.has("O") ? "O" : "X"} wins`;
+  }
+  return "Cat's game";
+}
+
+function formatLines(grid) {
+  const verticalLeft = [grid[0][0], grid[1][0], grid[2][0]];
+  const verticalCenter = [grid[0][1], grid[1][1], grid[2][1]];
+  const verticalRight = [grid[0][2], grid[1][2], grid[2][2]];
+  const crossFromLeftToRight = [grid[0][0], grid[1][1], grid[2][2]];
+  const crossFromRightToLeft = [grid[0][2], grid[1][1], grid[2][0]];
+
+  return [
+    ...grid,
+    verticalLeft,
+    verticalCenter,
+    verticalRight,
+    crossFromLeftToRight,
+    crossFromRightToLeft,
+  ];
+}
+
+function winner(grid) {
+  // validation
+  if (grid === null || !Array.isArray(grid)) throw new TypeError();
+  if (grid.filter((col) => col.length === 3).length !== 3)
+    throw new RangeError();
+
+  // initialize variables
+  let checkNumO = 0;
+  let checkNumX = 0;
+  grid.forEach((col) =>
+    col.forEach((item) => {
+      if (item !== "O" && item !== "X" && item !== " ") {
+        throw "Error: Illegal character";
+      }
+      if (item === "O") checkNumO++;
+      if (item === "X") checkNumX++;
+    }),
+  );
+  if (Math.abs(checkNumO - checkNumX) > 1)
+    return `${checkNumO > checkNumX ? "O" : "X"} is a cheater`;
+
+  const formattedLines = formatLines(grid);
+  const result = scanLine(formattedLines);
+  return result;
+}
 
 // Begin of tests
 const assert = require("assert");

@@ -12,6 +12,12 @@ Don't mutate the parameter.
 */
 
 // TODO add your code here
+function pascalCase(string) {
+  return string
+    .split(" ")
+    .map((word) => `${word[0].toUpperCase()}${word.slice(1).toLowerCase()}`)
+    .join("");
+}
 
 // Begin of tests
 const assert = require("assert");

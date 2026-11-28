@@ -21,9 +21,67 @@ TODO :
 - créer des instances de Hero
 - Bonus : créer la méthode match
 
+**日本語訳 :**
+
+Person クラスを作成してください。内容は以下の通り :
+
+- 3つのプロパティをこの順に初期化するコンストラクタ : name（文字列）、age（数値）、weeaboo（真偽値）
+- introduce メソッド : "My name is {name} and I am {age}" を返すこと。{name} と {age} はそれぞれのプロパティの値に置き換える
+- greets メソッド : 名前（name、文字列）をパラメータとして受け取り、weeaboo が false の場合は "Hello {name}" を、true の場合は "Ohayou {name}-chan" を返す
+
+次に、Person を継承する Hero クラスを作成してください :
+
+- 新しいプロパティ power（文字列）を初期化するコンストラクタ
+- introduce の呼び出し時には、通常の自己紹介に加えて、ヒーローは自分の能力を示すこと : "My superpower is {power}"
+
+ボーナス : Person クラスを修正してください :
+
+- match メソッドを追加する。Person をパラメータとして受け取り、自分自身と引数の weeaboo プロパティが同じ値であれば "it's a match"、そうでなければ "it's not a match" を返す
+
+**TODO（実装手順）:**
+- Person クラスとそのコンストラクタを作成する
+- introduce メソッドを作成する
+- greets メソッドを作成する
+- Person のインスタンスを生成する
+- Hero クラスとそのコンストラクタを作成する
+- introduce メソッドをオーバーライドする
+- Hero のインスタンスを生成する
+- ボーナス : match メソッドを作成する
 */
 
 // Votre code ici !
+class Person {
+  constructor(name, age, weeaboo) {
+    this.name = name;
+    this.age = age;
+    this.weeaboo = weeaboo;
+  }
+
+  introduce() {
+    return `My name is ${this.name} and I am ${this.age}`;
+  }
+
+  greets(name) {
+    return this.weeaboo ? `Ohayou ${name}-chan` : `Hello ${name}`;
+  }
+
+  match(param) {
+    return this.weeaboo === param?.weeaboo
+      ? "it's a match"
+      : "it's not a match";
+  }
+}
+
+class Hero extends Person {
+  constructor(name, age, weeaboo, power) {
+    super(name, age, weeaboo);
+    this.power = power;
+  }
+
+  introduce() {
+    return `${super.introduce()}, my superpower is ${this.power}!`;
+  }
+}
 
 // Begin of tests
 const assert = require("assert");
@@ -68,15 +126,42 @@ if (typeof Person === "function") {
       new Person("John Doe", 30, false).match(
         new Person("Jane Doe", 30, false)
       ),
-      true
+      "it's a match",
     );
     assert.strictEqual(
       new Person("John Doe", 30, true).match(new Person("Jane Doe", 30, false)),
-      false
+      "it's not a match",
     );
     assert.strictEqual(
       new Person("John Doe", 30, true).match(new Person("Jane Doe", 30, true)),
-      true
+      "it's a match",
+    );
+  }
+}
+assert.strictEqual(typeof Hero, "function", "Hero class is undefined");
+if (typeof Hero === "function") {
+  assert.strictEqual(
+    new Hero("John Doe", 30, false, "Fire punch").name,
+    "John Doe",
+  );
+  assert.strictEqual(new Hero("John Doe", 30, false, "Fire punch").age, 30);
+  assert.strictEqual(
+    new Hero("John Doe", 30, false, "Fire punch").weeaboo,
+    false,
+  );
+  assert.strictEqual(
+    new Hero("John Doe", 30, false, "Fire punch").power,
+    "Fire punch",
+  );
+  assert.strictEqual(
+    typeof new Hero().introduce,
+    "function",
+    "introduce method is undefined",
+  );
+  if (typeof new Hero().introduce === "function") {
+    assert.strictEqual(
+      new Hero("John Doe", 30, false, "Fire punch").introduce(),
+      "My name is John Doe and I am 30, my superpower is Fire punch!",
     );
   }
 }

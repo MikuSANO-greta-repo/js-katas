@@ -13,6 +13,19 @@ You can't use the function Math.min()
 */
 
 // TODO add your code here
+function min(numArray) {
+  // early return
+  if (numArray === null) return null;
+  if (numArray.length === 0) return null;
+
+  // initialize valiable
+  let current = numArray[0];
+  
+  numArray.forEach((num) => {
+    current > num ? (current = num) : current;
+  });
+  return current;
+}
 
 // Begin of tests
 const assert = require("assert");

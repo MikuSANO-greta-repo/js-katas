@@ -31,6 +31,67 @@ result : 2
 */
 
 // TODO add your code here
+function sweep(grid, row, col) {
+  // validation
+  if (grid === null || !Array.isArray(grid)) throw new TypeError();
+  grid.forEach((arr) =>
+    arr.forEach((item) => {
+      if (
+        (item !== 0 && item !== 1) ||
+        typeof item !== "number" ||
+        item === null
+      )
+        throw new TypeError();
+    }),
+  );
+  if (row < 0 || col < 0) throw new RangeError();
+  const gridHeight = grid.length;
+  const gridWidth = grid[0].length;
+  if (
+    row > gridHeight ||
+    row > gridWidth ||
+    col > gridWidth ||
+    col > gridHeight
+  )
+    throw new RangeError();
+
+  // hit bomb
+  if (grid[row][col] === 1) return "kaboom";
+
+  // not bomb
+  let adjacentBombs = 0;
+  if (grid[row][col] === 0) {
+    // check avobe
+    const avobe = grid[row - 1]?.[col];
+    avobe === 1 ? adjacentBombs++ : adjacentBombs;
+
+    const avobeRight = grid[row - 1]?.[col + 1];
+    avobeRight === 1 ? adjacentBombs++ : adjacentBombs;
+
+    // check right
+    const right = grid[row][col + 1];
+    right === 1 ? adjacentBombs++ : adjacentBombs;
+
+    const rightBelow = grid[row + 1]?.[col + 1];
+    rightBelow === 1 ? adjacentBombs++ : adjacentBombs;
+
+    // check below
+    const below = grid[row + 1]?.[col];
+    below === 1 ? adjacentBombs++ : adjacentBombs;
+
+    const leftBelow = grid[row + 1]?.[col - 1];
+    leftBelow === 1 ? adjacentBombs++ : adjacentBombs;
+
+    // check left
+    const left = grid[row][col - 1];
+    left === 1 ? adjacentBombs++ : adjacentBombs;
+
+    const avobeLeft = grid[row - 1]?.[col - 1];
+    avobeLeft === 1 ? adjacentBombs++ : adjacentBombs;
+
+    return adjacentBombs;
+  }
+}
 
 // Begin of tests
 const assert = require("assert");

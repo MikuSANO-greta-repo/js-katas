@@ -49,15 +49,56 @@ You can convert decimal to binary using this : Number(decimal).toString(2)
 Add your own tests.
 
 */
+const findLetter = (char, idx, list) =>
+  char === "1" ? list[idx] : list[list.length - 1];
 
-// TODO add your code here
+function chmod(numerical) {
+  // validation
+  if (typeof numerical !== "string") throw new TypeError("Illegal argument");
+  const r = new RegExp(/^[0-7]{3}/);
+  if (!r.test(numerical)) throw new TypeError("Illegal argument");
+
+  let result = "";
+  const letters = ["r", "w", "x", "-"];
+
+  for (let i = 0; i < 3; i++) {
+    const binaryNum = Number(parseInt(numerical[i])).toString(2);
+    const formattedBinary = binaryNum.padStart(3, "0"); // fill string with '0'
+
+    formattedBinary.split("").forEach((char, idx) => {
+      if (idx === 0) {
+        result = result + findLetter(char, idx, letters);
+      }
+      if (idx === 1) {
+        result = result + findLetter(char, idx, letters);
+      }
+      if (idx === 2) {
+        result = result + findLetter(char, idx, letters);
+      }
+    });
+  }
+  return result;
+}
 
 // Begin of tests
 const assert = require("assert");
 
 assert.strictEqual(typeof chmod, "function");
 assert.strictEqual(chmod.length, 1);
-// TODO add your tests:
+
+assert.strictEqual(chmod("000"), "---------");
+assert.strictEqual(chmod("352"), "-wxr-x-w-");
+assert.strictEqual(chmod("777"), "rwxrwxrwx");
+
+assert.throws(() => {
+  chmod(123);
+}, /^TypeError: Illegal argument$/);
+assert.throws(() => {
+  chmod("");
+}, /^TypeError: Illegal argument$/);
+assert.throws(() => {
+  chmod("778");
+}, /^TypeError: Illegal argument$/);
 
 // End of tests
 

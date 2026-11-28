@@ -18,6 +18,14 @@ Add you own tests.
 */
 
 // TODO add your code here
+function isPalindrome(word) {
+  if (word === null) return true;
+  if (word % 2 === 1) return false;
+  for (let i = 0; i < word.length - 1; i++) {
+    if (word[i].toLowerCase() !== word[(word.length - 1) - i].toLowerCase()) return false;
+  }
+  return true;
+}
 
 // Begin of tests
 const assert = require("assert");
@@ -26,6 +34,10 @@ assert.strictEqual(typeof isPalindrome, "function");
 assert.strictEqual(isPalindrome.length, 1);
 
 // TODO add your tests here
+assert.strictEqual(isPalindrome(null), true);
+assert.strictEqual(isPalindrome("rotor"), true);
+assert.strictEqual(isPalindrome("tacos"), false);
+assert.strictEqual(isPalindrome("Kayak"), true);
 // End of tests
 
 console.log("🎉");

@@ -27,6 +27,24 @@ Don't mutate the parameter.
 */
 
 // TODO add your code here
+function censor(sentences, forbiddenWord) {
+  // early return
+  if (sentences.length === 0) return [];
+
+  // generate masking
+  const maskedWord = forbiddenWord.replace(/./g, "*");
+
+  // use constructor to create pattern
+  const regex = new RegExp(`^${forbiddenWord}$`);
+
+  const result = sentences.map((sentence) =>
+    sentence
+      .split(" ")
+      .map((word) => word.replace(regex, maskedWord))
+      .join(" "),
+  );
+  return result;
+}
 
 // Begin of tests
 const assert = require("assert");
@@ -63,7 +81,7 @@ assert.deepStrictEqual(
   ]
 );
 let test = ["this test is awesome"];
-censor(test);
+censor(test, "");
 assert.deepStrictEqual(
   test,
   ["this test is awesome"],

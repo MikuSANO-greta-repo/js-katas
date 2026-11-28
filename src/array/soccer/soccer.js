@@ -15,6 +15,29 @@ If the argument is null, return "Illegal argument".
 If a value of the argument is not 1 or 2, return "Illegal argument".
 */
 // TODO add your code here
+function getScore(scoreArray) {
+  // if null, eary return
+  if (scoreArray === null) return "Illegal argument";
+
+  // initialize score
+  let scoreTeamFirst = 0;
+  let scoreTeamSecond = 0;
+  for (let i = 0; i < scoreArray.length; i++) {
+    if (
+      typeof scoreArray[i] !== "number" ||
+      (scoreArray[i] !== 1 && scoreArray[i] !== 2)
+    ) {
+      return "Illegal argument";
+    }
+    if (scoreArray[i] === 1) scoreTeamFirst++;
+    if (scoreArray[i] === 2) scoreTeamSecond++;
+  }
+  if (scoreTeamFirst === scoreTeamSecond)
+    return `${scoreTeamFirst}-${scoreTeamSecond} : draw`;
+
+  const winner = scoreTeamFirst > scoreTeamSecond ? "1" : "2";
+  return `${scoreTeamFirst}-${scoreTeamSecond} : team ${winner} wins the game`;
+};
 
 // Begin of tests
 const assert = require("assert");

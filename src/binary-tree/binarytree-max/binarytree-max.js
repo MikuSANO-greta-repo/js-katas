@@ -30,7 +30,26 @@ class TreeNode {
 }
 
 const max = (node) => {
-  // TODO add your code here
+  // early return
+  if (node === null) return null;
+  if (node && node.left === null && node.right === null) {
+    return node.value;
+  }
+
+  let leftResult = 0;
+  let rightResult = 0;
+  let result = 0;
+  
+  if (node && node.left?.value) {
+    leftResult =
+      max(node.left) > node.left?.value ? max(node.left) : node.left?.value;
+  }
+  if (node && node.right?.value) {
+    rightResult =
+      max(node.right) > node.right?.value ? max(node.right) : node.right?.value;
+  }
+  result = leftResult > rightResult ? leftResult : rightResult;
+  return node.value > result ? node.value : result;
 };
 
 // Begin of tests
@@ -51,7 +70,31 @@ assert.strictEqual(
 );
 assert.strictEqual(max(null), null);
 assert.strictEqual(max(new TreeNode(42, null, null)), 42);
-const tree = new TreeNode(
+const tree1 = new TreeNode(
+  5,
+  new TreeNode(7, null, null),
+  new TreeNode(2, null, null),
+);
+assert.strictEqual(max(tree1), 7);
+const tree2 = new TreeNode(
+  5,
+  new TreeNode(2, null, null),
+  new TreeNode(7, null, null),
+);
+assert.strictEqual(max(tree2), 7);
+const tree3 = new TreeNode(
+  7,
+  new TreeNode(2, null, null),
+  new TreeNode(5, null, null),
+);
+assert.strictEqual(max(tree3), 7);
+const tree4 = new TreeNode(
+  2,
+  new TreeNode(7, new TreeNode(3, null, null), null),
+  new TreeNode(5, null, null),
+);
+assert.strictEqual(max(tree4), 7);
+const tree5 = new TreeNode(
   7,
   new TreeNode(
     5,
@@ -60,7 +103,7 @@ const tree = new TreeNode(
   ),
   new TreeNode(2, null, new TreeNode(11, new TreeNode(4, null, null), null))
 );
-assert.strictEqual(max(tree), 11);
+assert.strictEqual(max(tree5), 11);
 
 // End of tests
 

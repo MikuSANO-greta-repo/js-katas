@@ -15,6 +15,11 @@ Don't mutate the parameter.
 */
 
 // TODO add your code here
+function inverse(numArray) {
+  if (numArray === null) return [];
+  if (numArray.length === 0) return [];
+  return numArray.map((num) => -num);
+}
 
 // Begin of tests
 const assert = require("assert");
@@ -27,7 +32,11 @@ assert.deepStrictEqual(inverse([1]), [-1]);
 assert.deepStrictEqual(inverse([-1]), [1]);
 assert.deepStrictEqual(inverse([1, 2, 3, 4, 5]), [-1, -2, -3, -4, -5]);
 assert.deepStrictEqual(inverse([1, -2, 3, -4, 5]), [-1, 2, -3, 4, -5]);
-assert.deepStrictEqual(arg, [1]);
+
+const arg = [1];
+
+inverse(arg);
+assert.deepStrictEqual(arg, [1], "don't mutate the parameter");
 // End of tests
 
 console.log("🎉");

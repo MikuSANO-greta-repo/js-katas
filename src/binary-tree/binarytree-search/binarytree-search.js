@@ -31,7 +31,21 @@ class TreeNode {
 }
 
 const search = (node, value) => {
-  // TODO add your code here
+  console.log("node", node); 
+  if (node === null) return null;
+
+  let result = null;
+
+  if (node.value === value) {
+    return node;
+  }
+  if (node.right?.value) {
+    result = result ? result : search(node.right, value);
+  }
+  if (node.left?.value) {
+    result = result ? result : search(node.left, value);
+  }
+  return result;
 };
 
 // Begin of tests
@@ -65,6 +79,8 @@ const tree = new TreeNode(
 );
 assert.strictEqual(search(null, 3), null);
 assert.strictEqual(search(tree, 42), null);
+assert.strictEqual(search(tree, 8).value, 8);
+assert.strictEqual(search(tree, 3).value, 3);
 assert.strictEqual(search(tree, 6).value, 6);
 assert.strictEqual(search(tree, 13).value, 13);
 
